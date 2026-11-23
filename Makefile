@@ -1,12 +1,12 @@
 # 생명 게임 빌드용 Makefile.
 #
 #   make            # tangle + 실행 파일 + 문서 조판
-#   make tangle     # life.w -> life.go
+#   make tangle     # life.gw -> life.go
 #   make life       # 실행 파일 빌드
 #   make doc        # life.pdf 문서 조판 (한글이라 luatex)
 #   make run        # 터미널에서 우주를 돌린다 (Ctrl-C로 종말)
 #   make demo       # README용 GIF 녹화: demo/glider/pulsar (vhs 필요; 추적함)
-#   make clean      # 생성물 삭제 (.w 원본과 GIF들은 남김)
+#   make clean      # 생성물 삭제 (.gw 원본과 GIF들은 남김)
 #
 # 매크로(gwebmac.tex, kotexgweb.tex)는 설치된 texmf 트리에서 자동으로 찾는다.
 
@@ -20,16 +20,16 @@ all: life doc
 
 tangle: life.go
 
-life.go: life.w
-	$(GTANGLE) life.w
+life.go: life.gw
+	$(GTANGLE) life.gw
 
 life: life.go
 	go build -o life
 
 doc: life.pdf
 
-life.pdf: life.w
-	$(GWEAVE) life.w && luatex life.tex </dev/null
+life.pdf: life.gw
+	$(GWEAVE) life.gw && luatex life.tex </dev/null
 
 run: life
 	./life
