@@ -1,4 +1,4 @@
-# Heaven and Earth Are Not Humane (天地不仁): The Game of Life
+# The Game of Life
 
 John Conway's Game of Life, running in your terminal. It uses no graphics
 library at all — if a Go board was enough for Conway, ANSI escape codes are
